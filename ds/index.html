@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#081411">
+  <meta name="theme-color" content="#080808">
   <meta name="description" content="DS Trading Academy shares stock market education and financial awareness in Telugu and English.">
   <title>DS Trading Academy | Stock Market Education</title>
 
@@ -30,11 +30,14 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #081411;
-      --text: #f3f7f4;
-      --muted: #a8bbb2;
-      --mint: #8ff0c1;
-      --line: rgba(210, 245, 226, .13);
+      --black: #070707;
+      --panel: #10100f;
+      --panel-soft: #151410;
+      --text: #f7f3e9;
+      --muted: #b8b2a6;
+      --gold: #d8b66d;
+      --gold-light: #f1d99e;
+      --line: rgba(216, 182, 109, .22);
     }
 
     * { box-sizing: border-box; }
@@ -43,11 +46,11 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      background:
-        radial-gradient(ellipse at 8% 12%, rgba(69, 176, 126, .18), transparent 38%),
-        radial-gradient(ellipse at 95% 92%, rgba(184, 132, 69, .12), transparent 35%),
-        var(--bg);
       color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(185, 143, 63, .16), transparent 42%),
+        radial-gradient(ellipse at 100% 100%, rgba(113, 84, 36, .10), transparent 38%),
+        var(--black);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -56,241 +59,315 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: max(18px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      padding: max(22px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
     }
 
-    .wrap { width: min(100%, 440px); margin: auto; }
+    .wrap {
+      width: min(100%, 470px);
+      margin: auto;
+    }
 
     .topline {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
+      margin: 0 0 15px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-align: center;
       text-transform: uppercase;
-      margin: 0 2px 14px;
     }
 
-    .topline::before {
+    .topline::before,
+    .topline::after {
       content: "";
-      width: 22px;
+      width: 24px;
       height: 1px;
-      background: var(--mint);
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .topline::after {
+      transform: rotate(180deg);
     }
 
     .card {
       position: relative;
       overflow: hidden;
-      padding: clamp(22px, 6vw, 32px);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(20, 42, 34, .96), rgba(11, 25, 21, .96));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
+      padding: clamp(25px, 6.5vw, 36px);
+      border: 1px solid rgba(216, 182, 109, .24);
+      border-radius: 28px;
+      background:
+        linear-gradient(150deg, rgba(26, 25, 21, .98), rgba(12, 12, 11, .99) 66%);
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, .72),
+        inset 0 1px rgba(255, 255, 255, .05);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(241, 217, 158, .85), transparent);
+      pointer-events: none;
     }
 
     .card::after {
       content: "";
       position: absolute;
-      width: 170px;
-      height: 170px;
-      right: -95px;
-      top: -100px;
+      top: -115px;
+      right: -90px;
+      width: 210px;
+      height: 210px;
       border-radius: 50%;
-      background: rgba(143, 240, 193, .10);
-      filter: blur(12px);
+      background: rgba(216, 182, 109, .07);
+      filter: blur(28px);
       pointer-events: none;
     }
 
     .brand-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 23px;
+      gap: 18px;
+      margin-bottom: 26px;
     }
 
+    /* One logo container: ds.jpg OR the DS fallback appears inside it. */
     .logo {
-      width: 64px;
-      height: 64px;
-      flex: 0 0 64px;
-      border-radius: 50%;
-      border: 1px solid rgba(143, 240, 193, .58);
-      background: linear-gradient(145deg, #1d4938, #12271f);
-      box-shadow: 0 0 24px rgba(91, 211, 151, .15);
-    }
-
-    img.logo { display: block; object-fit: cover; }
-
-    .logo-fallback {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
       display: grid;
       place-items: center;
-      color: var(--mint);
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: .05em;
+      overflow: hidden;
+      border: 1px solid rgba(241, 217, 158, .72);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #292316, #11100d);
+      box-shadow:
+        0 0 0 5px rgba(216, 182, 109, .055),
+        0 0 30px rgba(216, 182, 109, .16);
+    }
+
+    .logo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .logo.fallback::after {
+      content: "DS";
+      color: var(--gold-light);
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: .06em;
     }
 
     .eyebrow {
-      margin: 0 0 5px;
-      color: var(--mint);
+      margin: 0 0 7px;
+      color: var(--gold);
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .15em;
+      font-weight: 850;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(23px, 6vw, 30px);
-      line-height: 1.1;
-      letter-spacing: -.04em;
+      color: var(--text);
+      font-size: clamp(27px, 7.2vw, 35px);
+      font-weight: 760;
+      line-height: 1.07;
+      letter-spacing: -.045em;
     }
 
     .intro {
-      margin: 0 0 20px;
+      margin: 0 0 24px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 15px;
+      line-height: 1.7;
     }
 
-    .intro strong { color: var(--text); font-weight: 650; }
+    .intro strong {
+      display: inline-block;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 680;
+    }
 
-    .section-label {
-      margin: 0 0 10px;
-      color: #dce9e2;
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 13px;
+      color: var(--gold-light);
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .12em;
+      font-weight: 850;
+      letter-spacing: .16em;
       text-transform: uppercase;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 3px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(var(--gold-light), #a77f37);
     }
 
     .topics {
       display: grid;
-      gap: 8px;
-      margin: 0 0 22px;
+      gap: 9px;
+      margin: 0 0 25px;
       padding: 0;
       list-style: none;
     }
 
     .topics li {
+      min-height: 46px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #d4e1da;
-      font-size: 13px;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .075);
+      border-radius: 13px;
+      background: linear-gradient(100deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+      color: #eee9de;
+      font-size: 14px;
       line-height: 1.4;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      flex: 0 0 7px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 10px rgba(143, 240, 193, .45);
+    .topic-icon {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(216, 182, 109, .32);
+      border-radius: 9px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
     }
 
     .cta {
-      min-height: 54px;
+      min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 14px;
-      background: linear-gradient(100deg, #9bf1c6, #6bd8a4);
-      color: #082016;
-      font-size: 13px;
-      font-weight: 850;
-      letter-spacing: .015em;
+      padding: 15px 16px;
+      border: 1px solid rgba(255, 237, 192, .65);
+      border-radius: 15px;
+      background: linear-gradient(105deg, #f1d99e, #d4af5f);
+      color: #171208;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.4;
       text-align: center;
       text-decoration: none;
-      box-shadow: 0 10px 28px rgba(78, 203, 141, .18);
+      box-shadow: 0 10px 32px rgba(201, 164, 82, .2);
       -webkit-tap-highlight-color: transparent;
     }
 
-    .cta:focus-visible, summary:focus-visible {
+    .cta:focus-visible,
+    summary:focus-visible {
       outline: 3px solid #fff;
       outline-offset: 3px;
     }
 
-    .cta span[aria-hidden="true"] { font-size: 17px; }
+    .cta span[aria-hidden="true"] { font-size: 19px; }
 
     .cta-note {
-      margin: 9px 0 0;
+      margin: 10px 0 0;
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.45;
+      font-size: 12px;
+      line-height: 1.5;
       text-align: center;
     }
 
     .countdown {
       margin: 7px 0 0;
-      color: #b8c8c0;
-      font-size: 11px;
-      line-height: 1.4;
+      color: #c9c1b2;
+      font-size: 12px;
+      line-height: 1.45;
       text-align: center;
     }
 
-    .countdown strong { color: var(--mint); }
+    .countdown strong {
+      color: var(--gold-light);
+      font-size: 14px;
+    }
 
     .risk {
-      margin: 18px 0 0;
-      padding-top: 14px;
+      margin: 20px 0 0;
+      padding-top: 15px;
       border-top: 1px solid var(--line);
-      color: #b8c8c0;
-      font-size: 10.5px;
-      line-height: 1.55;
+      color: #c0b9ac;
+      font-size: 11px;
+      line-height: 1.65;
       text-align: center;
     }
 
-    .legal { margin-top: 13px; border-top: 1px solid var(--line); }
+    .risk strong { color: var(--gold-light); }
+
+    .legal {
+      margin-top: 15px;
+      border-top: 1px solid var(--line);
+    }
 
     .legal details { border-bottom: 1px solid var(--line); }
 
     .legal summary {
       padding: 12px 2px;
-      color: #dce9e2;
+      color: #eee4ce;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       list-style-position: inside;
     }
 
     .legal p {
       margin: 0;
-      padding: 0 4px 13px;
+      padding: 0 5px 14px;
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.65;
     }
 
     .foot {
-      margin: 12px 3px 0;
-      color: #83968d;
-      font-size: 10px;
+      margin: 12px 4px 0;
+      color: #918a7d;
+      font-size: 11px;
       line-height: 1.5;
       text-align: center;
     }
 
-    @media (max-height: 700px) {
+    @media (max-height: 740px) {
       .page { padding-top: 12px; padding-bottom: 12px; }
       .topline { margin-bottom: 9px; }
-      .card { padding: 20px; }
+      .card { padding: 21px; }
       .brand-row { margin-bottom: 16px; }
-      .intro { margin-bottom: 14px; }
-      .topics { gap: 6px; margin-bottom: 16px; }
-      .risk { margin-top: 13px; padding-top: 11px; }
+      .logo { width: 64px; height: 64px; flex-basis: 64px; }
+      .intro { margin-bottom: 15px; }
+      .topics { gap: 6px; margin-bottom: 17px; }
+      .topics li { min-height: 40px; padding: 7px 10px; }
+      .risk { margin-top: 14px; padding-top: 11px; }
       .legal { margin-top: 9px; }
       .legal summary { padding: 9px 2px; }
       .foot { margin-top: 8px; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .cta { transition: transform .15s ease, filter .15s ease; }
-      .cta:active { transform: scale(.985); filter: brightness(.96); }
     }
   </style>
 </head>
@@ -302,13 +379,13 @@
 
       <section class="card" aria-labelledby="brand-name">
         <div class="brand-row">
-          <img
-            class="logo"
-            src="ds.jpg"
-            alt="DS Trading Academy logo"
-            onerror="this.hidden=true;this.nextElementSibling.hidden=false"
-          >
-          <div class="logo logo-fallback" hidden aria-hidden="true">DS</div>
+          <div class="logo" id="brandLogo">
+            <img
+              src="ds.jpg"
+              alt="DS Trading Academy logo"
+              onerror="this.remove();this.parentElement.classList.add('fallback')"
+            >
+          </div>
 
           <div>
             <p class="eyebrow">Learn at your own pace</p>
@@ -318,14 +395,14 @@
 
         <p class="intro">
           <strong>Market concepts ni simple ga nerchukondi.</strong><br>
-          Educational content about stock market basics and financial awareness — in Telugu and English.
+          Explore stock market basics and financial awareness through educational content in Telugu and English.
         </p>
 
-        <p class="section-label">What you can learn • ఏమి నేర్చుకోవచ్చు</p>
+        <p class="section-heading">Learning topics • నేర్చుకునే అంశాలు</p>
         <ul class="topics">
-          <li><span class="dot" aria-hidden="true"></span>Stock market basics • మార్కెట్ ప్రాథమికాలు</li>
-          <li><span class="dot" aria-hidden="true"></span>Chart reading concepts • చార్ట్ అవగాహన</li>
-          <li><span class="dot" aria-hidden="true"></span>Risk awareness • రిస్క్‌పై అవగాహన</li>
+          <li><span class="topic-icon" aria-hidden="true">01</span>Stock market basics • మార్కెట్ ప్రాథమికాలు</li>
+          <li><span class="topic-icon" aria-hidden="true">02</span>Chart reading concepts • చార్ట్ అవగాహన</li>
+          <li><span class="topic-icon" aria-hidden="true">03</span>Risk awareness • రిస్క్‌పై అవగాహన</li>
         </ul>
 
         <a
@@ -353,21 +430,21 @@
           <details>
             <summary>Privacy Policy • గోప్యతా విధానం</summary>
             <p>
-              This page does not ask you to submit personal details. Meta Pixel may process browser or interaction data, such as page views and CTA clicks, according to Meta’s terms and privacy practices. If you choose to open Telegram, Telegram’s own terms and privacy policy apply. We do not promise that third-party services will be available at all times.
+              This page does not ask you to submit personal details. Meta Pixel may process browser or interaction data, such as page views and CTA clicks, according to Meta’s terms and privacy practices. If you choose to open Telegram, Telegram’s own terms and privacy policy apply. Third-party services may not always be available.
             </p>
           </details>
 
           <details>
             <summary>Terms of Use • వినియోగ నిబంధనలు</summary>
             <p>
-              The material shared by DS Trading Academy is intended for general learning and financial awareness. It is not personalized financial, investment, tax, or legal advice. You are responsible for your own decisions and should consult a qualified professional when needed. No outcome or return is guaranteed.
+              Material shared by DS Trading Academy is for general learning and financial awareness. It is not personalized financial, investment, tax, or legal advice. You are responsible for your own decisions and should consult a qualified professional when needed. No outcome or return is guaranteed.
             </p>
           </details>
 
           <details>
             <summary>Disclaimer • నిరాకరణ</summary>
             <p>
-              Stock market activity carries risk, including possible loss of capital. Examples or educational explanations do not represent a recommendation to buy or sell any security. Past performance does not predict future results. Please understand the risks before making financial decisions.
+              Stock market activity carries risk, including possible loss of capital. Educational examples do not represent a recommendation to buy or sell any security. Past performance does not predict future results. Please understand the risks before making financial decisions.
             </p>
           </details>
         </div>
@@ -405,7 +482,7 @@
       joinButton.addEventListener("click", function () {
         window.clearInterval(timer);
 
-        // Subscribe event fires only after a CTA tap.
+        // Subscribe event fires only when the CTA is tapped.
         if (typeof window.fbq === "function") {
           window.fbq("track", "Subscribe");
         }
