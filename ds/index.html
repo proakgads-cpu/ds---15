@@ -31,8 +31,6 @@
     :root {
       color-scheme: dark;
       --black: #070707;
-      --panel: #10100f;
-      --panel-soft: #151410;
       --text: #f7f3e9;
       --muted: #b8b2a6;
       --gold: #d8b66d;
@@ -62,10 +60,7 @@
       padding: max(22px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
     }
 
-    .wrap {
-      width: min(100%, 470px);
-      margin: auto;
-    }
+    .wrap { width: min(100%, 470px); margin: auto; }
 
     .topline {
       display: flex;
@@ -89,9 +84,7 @@
       background: linear-gradient(90deg, transparent, var(--gold));
     }
 
-    .topline::after {
-      transform: rotate(180deg);
-    }
+    .topline::after { transform: rotate(180deg); }
 
     .card {
       position: relative;
@@ -99,11 +92,8 @@
       padding: clamp(25px, 6.5vw, 36px);
       border: 1px solid rgba(216, 182, 109, .24);
       border-radius: 28px;
-      background:
-        linear-gradient(150deg, rgba(26, 25, 21, .98), rgba(12, 12, 11, .99) 66%);
-      box-shadow:
-        0 28px 90px rgba(0, 0, 0, .72),
-        inset 0 1px rgba(255, 255, 255, .05);
+      background: linear-gradient(150deg, rgba(26, 25, 21, .98), rgba(12, 12, 11, .99) 66%);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .72), inset 0 1px rgba(255, 255, 255, .05);
     }
 
     .card::before {
@@ -151,9 +141,7 @@
       border: 1px solid rgba(241, 217, 158, .72);
       border-radius: 50%;
       background: linear-gradient(145deg, #292316, #11100d);
-      box-shadow:
-        0 0 0 5px rgba(216, 182, 109, .055),
-        0 0 30px rgba(216, 182, 109, .16);
+      box-shadow: 0 0 0 5px rgba(216, 182, 109, .055), 0 0 30px rgba(216, 182, 109, .16);
     }
 
     .logo img {
@@ -461,6 +449,7 @@
       const joinButton = document.getElementById("joinButton");
       let secondsLeft = 5;
 
+      // Timer keeps running even if the CTA is clicked.
       const timer = window.setInterval(function () {
         secondsLeft -= 1;
 
@@ -475,14 +464,12 @@
         window.clearInterval(timer);
         countdownElement.textContent = "Telegram తెరుచుకుంటోంది…";
 
-        // Automatic redirect: intentionally no Meta event is fired here.
+        // No Meta event is fired on automatic redirect.
         window.location.replace(telegramUrl);
       }, 1000);
 
+      // Subscribe event fires only when the CTA is tapped.
       joinButton.addEventListener("click", function () {
-        window.clearInterval(timer);
-
-        // Subscribe event fires only when the CTA is tapped.
         if (typeof window.fbq === "function") {
           window.fbq("track", "Subscribe");
         }
